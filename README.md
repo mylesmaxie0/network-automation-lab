@@ -6,7 +6,8 @@ The lab demonstrates how configuration management and Python automation can redu
 
 ## Topology
 
-> **Add Cisco CML topology screenshot here**
+<img width="1098" height="686" alt="Screenshot 2026-08-12 at 6 02 36 AM" src="https://github.com/user-attachments/assets/767c8293-d287-42ef-818b-c675ffe0a2ac" />
+
 
 ### Lab Devices
 

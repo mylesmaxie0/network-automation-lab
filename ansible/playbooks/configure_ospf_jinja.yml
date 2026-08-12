@@ -1,0 +1,19 @@
+---
+- name: Configure OSPF using Jinja2 template
+  hosts: routers
+  gather_facts: false
+
+  tasks:
+    - name: Apply rendered OSPF configuration
+      cisco.ios.ios_config:
+        src: ../templates/ospf.j2
+      register: ospf_result
+
+    - name: Save configuration if OSPF changed
+      cisco.ios.ios_config:
+        save_when: always
+      when: ospf_result.changed
+
+
+
+      

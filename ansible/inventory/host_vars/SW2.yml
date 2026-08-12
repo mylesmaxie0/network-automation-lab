@@ -1,0 +1,16 @@
+---
+management_vlan: 99
+
+vlans:
+  - vlan_id: 10
+    name: USERS
+  - vlan_id: 20
+    name: SERVERS
+  - vlan_id: 30
+    name: VOICE
+  - vlan_id: 99
+    name: MANAGEMENT
+
+trunk_interfaces:
+  - name: Ethernet0/2
+    allowed_vlans: 10,20,30,99

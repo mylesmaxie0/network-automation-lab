@@ -1,0 +1,6 @@
+{% for interface in trunk_interfaces %}
+interface {{ interface.name }}
+ switchport trunk encapsulation dot1q
+ switchport trunk allowed vlan {{ interface.allowed_vlans }}
+ switchport mode trunk
+{% endfor %}

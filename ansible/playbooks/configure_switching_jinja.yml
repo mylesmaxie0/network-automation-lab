@@ -1,0 +1,22 @@
+---
+- name: Configure switching using Jinja2
+  hosts: switches
+  gather_facts: false
+
+  tasks:
+    - name: Configure VLANs
+      cisco.ios.ios_vlans:
+        config: "{{ vlans }}"
+      register: vlan_result
+
+    - name: Apply rendered trunk configuration
+      cisco.ios.ios_config:
+        src: ../templates/switching.j2
+      register: trunk_result
+
+    - name: Save configuration if switching changed
+      cisco.ios.ios_config:
+        save_when: always
+      when: vlan_result.changed or trunk_result.changed
+
+      

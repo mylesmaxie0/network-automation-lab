@@ -1,0 +1,17 @@
+---
+- name: Configure Cisco device hostnames
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Set device hostname
+      cisco.ios.ios_hostname:
+        config:
+          hostname: "{{ inventory_hostname }}"
+      register: hostname_result
+
+    - name: Save configuration if hostname changed
+      cisco.ios.ios_config:
+        save_when: always
+      when: hostname_result.changed
+

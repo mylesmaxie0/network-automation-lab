@@ -1,0 +1,20 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# Credentials / environment files
+.env
+*.env
+
+# Generated configuration backups
+backups/
+
+# Editor / OS files
+.vscode/
+.DS_Store
+
+# Ansible Vault credentials
+ansible/inventory/group_vars/all/vault.yml
+
+

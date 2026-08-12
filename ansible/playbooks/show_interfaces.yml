@@ -1,0 +1,16 @@
+---
+- name: Show interface status on all Cisco devices
+  hosts: all
+  gather_facts: false
+
+  tasks:
+    - name: Run show ip interface brief
+      cisco.ios.ios_command:
+        commands:
+          - show ip interface brief
+      register: interface_output
+
+    - name: Display interface output
+      ansible.builtin.debug:
+        var: interface_output.stdout_lines
+        
